@@ -1,0 +1,27 @@
+[project]
+name = "evocontrol-experiments"
+version = "0.1.0"
+description = "Code Evolution for Control: Synthesizing Policies via LLM-Driven Evolutionary Search"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "evotoolkit[control_box2d]>=1.0.0rc6",
+    "torch",
+    "python-dotenv",
+    "stable-baselines3",
+    "tensorboard>=2.20.0",
+    "tqdm>=4.67.1",
+    "rich>=14.2.0",
+    "matplotlib>=3.8.0",
+]
+
+# PyTorch CUDA index (only applies to torch, not other packages)
+# Change cu124 to cu118/cu121 if you have a different CUDA version
+# See: https://pytorch.org/get-started/locally/
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
