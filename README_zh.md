@@ -24,12 +24,12 @@ uv sync
 pip install -e .
 ```
 
-**PyTorch CUDA 版本说明：** 默认配置安装 CUDA 12.4 版本的 PyTorch。如果你使用其他 CUDA 版本，请编辑 `pyproject.toml` 修改索引 URL：
+**PyTorch CUDA 版本说明：** 默认配置安装 CUDA 12.8 版本的 PyTorch。如果你使用其他 CUDA 版本，请编辑 `pyproject.toml` 修改索引 URL：
 
 ```toml
 [[tool.uv.index]]
-name = "pytorch-cu124"
-url = "https://download.pytorch.org/whl/cu118"  # 改为 cu118/cu121/cu124
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu121"  # 改为 cu118/cu121/cu124/cu128
 explicit = true
 ```
 
@@ -74,6 +74,8 @@ python train_ppo.py
 # 使用自定义设置训练
 python train_ppo.py --timesteps 500000 --seed 42
 ```
+
+> **说明：** PPO 训练默认使用 CPU。对于 LunarLander 这类低维状态空间的简单环境，MLP 策略计算量很小，使用 CPU 比 GPU 更高效，因为避免了数据传输开销。
 
 ## 实验结果
 

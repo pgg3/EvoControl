@@ -24,12 +24,12 @@ uv sync
 pip install -e .
 ```
 
-**Note on PyTorch CUDA version:** The default configuration installs PyTorch with CUDA 12.4 support. If you have a different CUDA version, edit `pyproject.toml` and change the index URL:
+**Note on PyTorch CUDA version:** The default configuration installs PyTorch with CUDA 12.8 support. If you have a different CUDA version, edit `pyproject.toml` and change the index URL:
 
 ```toml
 [[tool.uv.index]]
-name = "pytorch-cu124"
-url = "https://download.pytorch.org/whl/cu118"  # Change to cu118/cu121/cu124
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu121"  # Change to cu118/cu121/cu124/cu128
 explicit = true
 ```
 
@@ -74,6 +74,8 @@ python train_ppo.py
 # Train with custom settings
 python train_ppo.py --timesteps 500000 --seed 42
 ```
+
+> **Note:** PPO training runs on CPU by default. For simple environments like LunarLander with low-dimensional state spaces, the MLP policy has minimal computation, making CPU more efficient than GPU due to reduced data transfer overhead.
 
 ## Results
 

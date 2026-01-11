@@ -53,12 +53,13 @@ def train_ppo(
     env = gym.make("LunarLander-v3")
     eval_env = gym.make("LunarLander-v3")
 
-    # Create PPO model
+    # Create PPO model (use CPU for MLP policy - more efficient than GPU)
     model = PPO(
         "MlpPolicy",
         env,
         seed=seed,
         verbose=1,
+        device="cpu",
         tensorboard_log=str(exp_dir / "tensorboard"),
     )
 
