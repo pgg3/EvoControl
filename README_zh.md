@@ -86,7 +86,19 @@ python train_ppo.py --timesteps 500000 --seed 42
 
 ## 引用
 
-Coming soon.
+如果您觉得本工作对您有帮助，请引用我们的论文：
+
+```bibtex
+@misc{guo2026codeevolutioncontrolsynthesizing,
+      title={Code Evolution for Control: Synthesizing Policies via LLM-Driven Evolutionary Search},
+      author={Ping Guo and Chao Li and Yinglan Feng and Chaoning Zhang},
+      year={2026},
+      eprint={2601.06845},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2601.06845},
+}
+```
 
 ## 许可证
 

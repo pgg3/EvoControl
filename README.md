@@ -86,7 +86,19 @@ Our experiments show that:
 
 ## Citation
 
-Coming soon.
+If you find this work useful, please cite our paper:
+
+```bibtex
+@misc{guo2026codeevolutioncontrolsynthesizing,
+      title={Code Evolution for Control: Synthesizing Policies via LLM-Driven Evolutionary Search},
+      author={Ping Guo and Chao Li and Yinglan Feng and Chaoning Zhang},
+      year={2026},
+      eprint={2601.06845},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2601.06845},
+}
+```
 
 ## License
 
